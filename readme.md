@@ -1,3 +1,5 @@
+<img width="71" height="78" alt="Frame 1" src="https://github.com/user-attachments/assets/7450ce81-6085-498f-8137-4e27ecd563f5" />
+
 # Ecureuil source code
 This is the source code repository of Ecureuil.
 
