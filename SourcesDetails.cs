@@ -760,8 +760,8 @@ namespace Ecureuil
 
         private void addSourceButton_Click(object sender, EventArgs e)
         {
-            if (_model == null) return;
-            _isAdded = true;
+            if (_model == null || _isAdded) return;
+            _isAdded = true; addSourceButton.Enabled = false;
             _model.isEnabled = true;
             UpdateEnabledLabel();
 
@@ -835,33 +835,53 @@ namespace Ecureuil
                                 _model.lastUpdated = DateTime.Now;
                                 lastUpdatedText.Text = _model.lastUpdated.Value.ToString(Resources.dateFormat);
 
-                                if (freshApps != null && freshApps.Count > 0)
+                                if (_isAdded && freshApps != null && freshApps.Count > 0)
                                 {
-                                    // Remove old apps from this source and add updated ones
                                     string srcId = _model.id ?? "";
                                     string srcName = _model.name ?? "";
+                                    string defaultSource = srcName.Length > 0 ? srcName : srcId;
+                                    Dictionary<string, bool> seen = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
 
-                                    for (int i = _allApps.Count - 1; i >= 0; i--)
+                                    lock (mainWindow.AppsLock)
                                     {
-                                        if (string.Compare(_allApps[i].source, srcId, true) == 0 ||
-                                            string.Compare(_allApps[i].source, srcName, true) == 0)
+                                        for (int j = 0; j < freshApps.Count; j++)
                                         {
-                                            _allApps.RemoveAt(i);
+                                            AppModel fresh = freshApps[j];
+                                            if (fresh == null || string.IsNullOrEmpty(fresh.id)) continue;
+                                            if (string.IsNullOrEmpty(fresh.source)) fresh.source = defaultSource;
+
+                                            if (string.Compare(fresh.source, srcId, true) != 0 &&
+                                                string.Compare(fresh.source, srcName, true) != 0) continue;
+
+                                            string key = fresh.id + "|" + fresh.source;
+                                            if (seen.ContainsKey(key)) continue;
+                                            seen[key] = true;
+
+                                            bool replaced = false;
+                                            for (int i = 0; i < _allApps.Count; i++)
+                                            {
+                                                AppModel old = _allApps[i];
+                                                if (old != null &&
+                                                    string.Compare(old.id, fresh.id, true) == 0 &&
+                                                    string.Compare(old.source, fresh.source, true) == 0)
+                                                {
+                                                    fresh.isInstalled = old.isInstalled;
+                                                    fresh.installedOn = old.installedOn;
+                                                    fresh.installedDate = old.installedDate;
+                                                    fresh.installedShortcutPath = old.installedShortcutPath;
+                                                    fresh.installDirectory = old.installDirectory;
+                                                    _allApps[i] = fresh;
+                                                    replaced = true;
+                                                    break;
+                                                }
+                                            }
+                                            if (!replaced) _allApps.Add(fresh);
                                         }
                                     }
-
-                                    for (int j = 0; j < freshApps.Count; j++)
-                                    {
-                                        if (string.IsNullOrEmpty(freshApps[j].source))
-                                        {
-                                            freshApps[j].source = !string.IsNullOrEmpty(_model.name) ? _model.name : _model.id;
-                                        }
-                                        _allApps.Add(freshApps[j]);
-                                    }
-
-                                    FilterSourceApps();
-                                    ApplyFilterAndDisplay();
                                 }
+
+                                FilterSourceApps();
+                                ApplyFilterAndDisplay();
 
                                 if (SourceRefreshed != null)
                                 {

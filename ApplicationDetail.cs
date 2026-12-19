@@ -751,8 +751,11 @@ namespace Ecureuil
             }
             if (_installerService == null) _installerService = new InstallerService(_installationRegistry ?? new InstallationRegistry());
 
+            List<string> selDeps;
+            if (!DependencyHelper.Select(this, _item, _installerService, out selDeps)) return;
+
             URLdownload installerForm = new URLdownload(_item, _installerService, _loadedApps, _cacheManager);
-            installerForm.Location = this.Location;
+            installerForm.SelectedDependencies = selDeps; installerForm.Location = this.Location;
             if (installerForm.ShowDialog(this) == DialogResult.OK)
             {
                 UpdateToolbarState();

@@ -22,6 +22,8 @@ namespace Ecureuil
         private CacheManager _cacheManager;
         private DownloadService _downloadService;
         private List<AppModel> _loadedApps;
+        internal static readonly object AppsLock = new object();
+        private bool _isRefreshing = false;
         private List<SourceModel> _loadedSources;
         private SourceModel _currentSelectedSource;
         private Dictionary<string, Image> _sourceIconCache;
@@ -61,7 +63,7 @@ namespace Ecureuil
             _sourceIconCache = new Dictionary<string, Image>(StringComparer.OrdinalIgnoreCase);
 
             LoadInstalledSourcesFromSettings();
-            
+
             // setups UI with resources text etc
             SetupUI();
             this.FormClosing += new FormClosingEventHandler(mainWindow_FormClosing);
@@ -101,7 +103,7 @@ namespace Ecureuil
                     List<SourceModel> savedSources = _catalogManager.ParseSourcesJson(savedJson);
                     if (savedSources != null && savedSources.Count > 0)
                     {
-                        _loadedSources = savedSources;
+                        _loadedSources = savedSources; RemoveDuplicateSources();
                     }
                 }
 
@@ -431,39 +433,54 @@ namespace Ecureuil
                     indexJson = _cacheManager.LoadSourceCatalogCache(cacheKey);
                 }
 
-                if (!string.IsNullOrEmpty(indexJson))
+                if (string.IsNullOrEmpty(indexJson)) return;
+
+                List<AppModel> apps = _catalogManager.ParseIndexJson(indexJson);
+                if (apps == null) return;
+
+                string defaultSource = !string.IsNullOrEmpty(sm.id) ? sm.id : sm.name;
+                Dictionary<string, bool> seen = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+                List<AppModel> toCache = new List<AppModel>();
+
+                lock (AppsLock)
                 {
-                    List<AppModel> apps = _catalogManager.ParseIndexJson(indexJson);
-                    if (apps != null)
+                    if (_loadedApps == null) _loadedApps = new List<AppModel>();
+
+                    for (int a = 0; a < apps.Count; a++)
                     {
-                        for (int a = 0; a < apps.Count; a++)
+                        AppModel app = apps[a];
+                        if (app == null || string.IsNullOrEmpty(app.id)) continue;
+                        if (string.IsNullOrEmpty(app.source)) app.source = defaultSource;
+                        if (string.Compare(app.source, sm.id, true) != 0 && string.Compare(app.source, sm.name, true) != 0) continue;
+
+                        // duplicati dentro lo stesso JSON
+                        string key = app.id + "|" + app.source;
+                        if (seen.ContainsKey(key)) continue;
+                        seen[key] = true;
+
+                        bool appExists = false;
+                        for (int ex = 0; ex < _loadedApps.Count; ex++)
                         {
-                            AppModel app = apps[a];
-                            if (app == null) continue;
-                            if (string.IsNullOrEmpty(app.source)) app.source = !string.IsNullOrEmpty(sm.id) ? sm.id : sm.name;
-                            if (string.Compare(app.source, sm.id, true) != 0 && string.Compare(app.source, sm.name, true) != 0) continue;
-
-                            bool appExists = false;
-                            for (int ex = 0; ex < _loadedApps.Count; ex++)
+                            AppModel old = _loadedApps[ex];
+                            if (old != null &&
+                                string.Compare(old.id, app.id, true) == 0 &&
+                                string.Compare(old.source, app.source, true) == 0)
                             {
-                                if (string.Compare(_loadedApps[ex].id, app.id, true) == 0 && string.Compare(_loadedApps[ex].source, app.source, true) == 0)
-                                {
-                                    _loadedApps[ex] = app;
-                                    appExists = true;
-                                    break;
-                                }
-                            }
-                            if (!appExists)
-                            {
-                                _loadedApps.Add(app);
-                            }
-
-                            if (_cacheManager != null && !string.IsNullOrEmpty(app.id))
-                            {
-                                string appJson = MiniJson.Serialize(app);
-                                _cacheManager.SaveAppCache(app.id, appJson);
+                                _loadedApps[ex] = app;
+                                appExists = true;
+                                break;
                             }
                         }
+                        if (!appExists) _loadedApps.Add(app);
+                        toCache.Add(app);
+                    }
+                }
+
+                if (_cacheManager != null)
+                {
+                    for (int c = 0; c < toCache.Count; c++)
+                    {
+                        _cacheManager.SaveAppCache(toCache[c].id, MiniJson.Serialize(toCache[c]));
                     }
                 }
             }
@@ -565,34 +582,24 @@ namespace Ecureuil
         private void MergeSourceModel(SourceModel sm, bool loadApps)
         {
             if (sm == null) return;
-            bool found = false;
-            for (int j = 0; j < _loadedSources.Count; j++)
+
+            lock (AppsLock)
             {
-                SourceModel existing = _loadedSources[j];
-                if (existing == null) continue;
-
-                bool idMatch = !string.IsNullOrEmpty(sm.id) && !string.IsNullOrEmpty(existing.id) &&
-                               string.Compare(existing.id, sm.id, true) == 0;
-
-                bool nameMatch = string.IsNullOrEmpty(sm.id) && string.IsNullOrEmpty(existing.id) &&
-                                 !string.IsNullOrEmpty(sm.name) && !string.IsNullOrEmpty(existing.name) &&
-                                 string.Compare(existing.name, sm.name, true) == 0;
-
-                bool urlMatch = string.IsNullOrEmpty(sm.id) && string.IsNullOrEmpty(existing.id) &&
-                                string.IsNullOrEmpty(sm.name) && string.IsNullOrEmpty(existing.name) &&
-                                !string.IsNullOrEmpty(sm.url) && !string.IsNullOrEmpty(existing.url) &&
-                                string.Compare(existing.url, sm.url, true) == 0;
-
-                if (idMatch || nameMatch || urlMatch)
+                if (_loadedSources == null) _loadedSources = new List<SourceModel>();
+                bool found = false;
+                for (int j = 0; j < _loadedSources.Count; j++)
                 {
-                    _loadedSources[j] = sm;
-                    found = true;
-                    break;
+                    SourceModel existing = _loadedSources[j];
+                    if (existing == null) continue;
+
+                    if (MatchesSource(existing, sm.id) || MatchesSource(existing, sm.name) || MatchesSource(existing, sm.url))
+                    {
+                        _loadedSources[j] = sm;
+                        found = true;
+                        break;
+                    }
                 }
-            }
-            if (!found)
-            {
-                _loadedSources.Add(sm);
+                if (!found) _loadedSources.Add(sm);
             }
 
             if (loadApps)
@@ -1658,7 +1665,7 @@ namespace Ecureuil
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            RefreshCurrentView();
+            RefreshCurrentView(true);
         }
 
         private void cmbOrderBy_SelectedIndexChanged(object sender, EventArgs e)
@@ -2039,11 +2046,13 @@ namespace Ecureuil
             saveViewSettings();
         }
 
+        private void RefreshCurrentView() { RefreshCurrentView(false); }
+
         private void RefreshCurrentView()
         {
             if (IsUpdatesViewActive())
             {
-                CheckForUpdatesNow();
+                CheckForUpdatesNow(forceDownload);
                 return;
             }
 
@@ -2136,11 +2145,12 @@ namespace Ecureuil
 
         private void refreshSelected_Click(object sender, EventArgs e)
         {
-            if (installedSources.SelectedItem == null) return;
+            if (_isRefreshing || installedSources.SelectedItem == null) return;
             string selName = installedSources.SelectedItem.ToString();
             SourceModel sm = FindSourceModel(selName);
             if (sm == null || string.IsNullOrEmpty(sm.url)) return;
 
+            _isRefreshing = true;
             this.Cursor = Cursors.WaitCursor;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -2153,27 +2163,38 @@ namespace Ecureuil
                 {
                     ResetCursorDefaultSafe();
                 }
+                finally
+                {
+                    _isRefreshing = false;
+                }
             });
         }
 
         private void refreshAll_Click(object sender, EventArgs e)
         {
-            if (_loadedSources == null || _loadedSources.Count == 0) return;
+            if (_isRefreshing || _loadedSources == null || _loadedSources.Count == 0) return;
 
+            _isRefreshing = true;
             this.Cursor = Cursors.WaitCursor;
             ThreadPool.QueueUserWorkItem(delegate
             {
                 try
                 {
-                    for (int i = 0; i < _loadedSources.Count; i++)
+                    SourceModel[] snapshot;
+                    lock (AppsLock) { snapshot = _loadedSources.ToArray(); }
+                    for (int i = 0; i < snapshot.Length; i++)
                     {
-                        LoadAndCacheSourceApps(_loadedSources[i], true);
+                        LoadAndCacheSourceApps(snapshot[i], true);
                     }
                     CommitLoadedSourcesAndRefreshUI();
                 }
                 catch
                 {
                     ResetCursorDefaultSafe();
+                }
+                finally
+                {
+                    _isRefreshing = false;
                 }
             });
         }
@@ -2746,7 +2767,7 @@ namespace Ecureuil
             }
         }
 
-        private void CheckForUpdatesNow()
+        private void CheckForUpdatesNow(bool forceDownload)
         {
             discoverSources.Visible = true;
             discoverSources.SendToBack();
@@ -2761,19 +2782,24 @@ namespace Ecureuil
             txtUpdatesStatus.BringToFront();
             this.Refresh();
 
+            if (_isRefreshing) return;
+            _isRefreshing = true;
+
             ThreadPool.QueueUserWorkItem(delegate
             {
                 try
                 {
-                    if (_loadedSources != null)
+                    SourceModel[] snapshot = new SourceModel[0];
+                    lock (AppsLock)
                     {
-                        for (int i = 0; i < _loadedSources.Count; i++)
+                        if (_loadedSources != null) snapshot = _loadedSources.ToArray();
+                    }
+                    for (int i = 0; i < snapshot.Length; i++)
+                    {
+                        SourceModel sm = snapshot[i];
+                        if (sm != null && sm.isEnabled)
                         {
-                            SourceModel sm = _loadedSources[i];
-                            if (sm != null && sm.isEnabled)
-                            {
-                                LoadAndCacheSourceApps(sm, true);
-                            }
+                            LoadAndCacheSourceApps(sm, forceDownload);
                         }
                     }
 
@@ -2783,6 +2809,10 @@ namespace Ecureuil
                     }
                 }
                 catch { }
+                finally
+                {
+                    _isRefreshing = false;
+                }
 
                 if (this.IsHandleCreated && !this.IsDisposed)
                 {
@@ -2812,6 +2842,9 @@ namespace Ecureuil
                 AppModel app = updates[i];
                 if (app == null) continue;
 
+                List<string> selDeps;
+                if (!DependencyHelper.Select(this, app, _installerService, out selDeps)) continue;
+
                 URLdownload installerForm = new URLdownload(app, _installerService, _loadedApps, _cacheManager);
                 installerForm.Location = this.Location;
                 installerForm.ShowDialog(this);
@@ -2823,6 +2856,21 @@ namespace Ecureuil
             }
 
             ShowUpdatesView();
+        }
+
+        private void RemoveDuplicateSources(){
+            if (_loadedSources == null) return;
+            for (int i = _loadedSources.Count - 1; i >= 0; i--){
+                SourceModel a = _loadedSources[i];
+                if (a == null) { _loadedSources.RemoveAt(i); continue; }
+                for (int j = 0; j < i; j++) {
+                    SourceModel b = _loadedSources[j];
+                    if (b == null) continue;
+                    if (MatchesSource(b, a.id) || MatchesSource(b, a.name) || MatchesSource(b, a.url)){
+                        _loadedSources.RemoveAt(i); break;
+                    }
+                }
+            }
         }
     }
 }

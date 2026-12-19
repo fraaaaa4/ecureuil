@@ -38,6 +38,9 @@ namespace Ecureuil
 
         private List<AppModel> _loadedApps = null;
         private CacheManager _cacheManager = null;
+        public List<string> SelectedDependencies { get; set; }
+        private List<string> _failedDeps = new List<string>();
+        public bool AskOnDependencyFailure { get; set; }
 
         public URLdownload(String _appName, String _sourceName, String _downloadURL, String _extension, String _dateOriginal, String _dateUpload, long _sizeItem)
         {
@@ -100,7 +103,7 @@ namespace Ecureuil
                 saveButton.Visible = false;
                 this.Text = (Resources.installer ?? "Installing") + " - " + appName;
                 downloadLabel1.Text = string.Format(Resources.preparingInstallation, appName);
-                
+
                 _isDownloading = true;
                 _isCancelled = false;
                 saveButton.Enabled = false;
@@ -268,32 +271,50 @@ namespace Ecureuil
         {
             DownloadService downloadService = new DownloadService(60);
 
-            // 1. Process Dependencies if any
-            if (_appModel != null && _appModel.dependencies != null && _appModel.dependencies.Count > 0)
+            // Dependencies: download the ones selected by the user, otherwise all the deps
+            bool askedUser = SelectedDependencies != null;
+            List<string> depList = askedUser ? SelectedDependencies
+                : (_appModel != null ? _appModel.dependencies : null);
+
+            if (depList != null && depList.Count > 0)
             {
                 string mainAppTargetFolder = Path.Combine(_installerService != null ? _installerService.DefaultInstallPath : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "EcureuilApps"), _appModel.id);
+                InstallationRegistry registry = _installerService != null ? _installerService.Registry : null;
 
-                for (int i = 0; i < _appModel.dependencies.Count; i++)
+                for (int i = 0; i < depList.Count; i++)
                 {
                     if (_isCancelled) return;
-                    string rawDep = _appModel.dependencies[i];
+                    string rawDep = depList[i];
                     if (string.IsNullOrEmpty(rawDep)) continue;
 
                     DependencySpec spec = DependencySpec.Parse(rawDep);
                     if (spec == null) continue;
 
-                    if (!ProcessSingleDependency(spec, downloadService, mainAppTargetFolder))
+                    // bypass the ones already installed
+                    if (!askedUser && DependencyHelper.IsInstalled(spec, registry, mainAppTargetFolder)) continue;
+
+                    bool ok = false;
+                    try
                     {
-                        _isCancelled = true;
-                        try { this.BeginInvoke(new MethodInvoker(delegate { this.Close(); })); } catch { }
-                        return;
+                        ok = ProcessSingleDependency(spec, downloadService, mainAppTargetFolder);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Dependency error: " + ex.Message);
+                        ok = false;
+                    }
+
+                    // if it doesn't work bypass and continue
+                    if (!ok && !_isCancelled)
+                    {
+                        _failedDeps.Add(spec.IsEcureuil ? spec.AppId : spec.Target);
                     }
                 }
             }
 
             if (_isCancelled) return;
 
-            // 2. Download Main App
+            // Downloading the app itself
             UpdateStatusUI(string.Format(Resources.downloadingApp, appName));
             string mainExt = !string.IsNullOrEmpty(extension) ? extension.TrimStart('.') : "tmp";
             string mainTempPath = Path.Combine(Path.GetTempPath(), "ecureuil_" + (_appModel != null && _appModel.id != null ? _appModel.id : "app") + "." + mainExt);
@@ -314,11 +335,22 @@ namespace Ecureuil
 
             if (!_isCancelled)
             {
+                string skippedMsg = null;
+                if (_failedDeps.Count > 0)
+                {
+                    skippedMsg = "Some dependencies were skipped because they failed:" + Environment.NewLine + "- " +
+                                 string.Join(Environment.NewLine + "- ", _failedDeps.ToArray());
+                }
+
                 try
                 {
                     this.BeginInvoke(new MethodInvoker(delegate()
                     {
                         OnDownloadCompleted(success, mainTempPath, errorMsg);
+                        if (skippedMsg != null)
+                        {
+                            MessageBox.Show(skippedMsg, Resources.ecureuil ?? "Ecureuil", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
                     }));
                 }
                 catch { }
@@ -483,7 +515,13 @@ namespace Ecureuil
                 if (targetApp == null || string.IsNullOrEmpty(targetApp.downloadUrl))
                 {
                     string srcMsg = !string.IsNullOrEmpty(spec.SourceId) ? string.Format(Resources.depFromSource, spec.SourceId) : "";
-                    return PromptContinueOnMissing(string.Format(Resources.depNotFound, spec.AppId, srcMsg, appName), Resources.depMissingTitle);
+                    if (AskOnDependencyFailure && !_isCancelled)
+                    {
+                        return PromptContinueOnMissing(
+                            string.Format(Resources.depNotFound, spec.AppId, srcMsg, appName),
+                            Resources.depMissingTitle);
+                    }
+                    return false;
                 }
 
                 depName = targetApp.name ?? targetApp.id;
@@ -514,9 +552,22 @@ namespace Ecureuil
             string depTempPath = Path.Combine(Path.GetTempPath(), "ecureuil_dep_" + Guid.NewGuid().ToString("N") + "." + fileType);
 
             bool dlSuccess = downloadService.DownloadFile(downloadUrl, depTempPath, OnDownloadProgress);
-            if (dlSuccess && File.Exists(depTempPath) && !_isCancelled)
+            if (!dlSuccess || !File.Exists(depTempPath) || _isCancelled)
             {
-                SetProgressMarquee(true);
+                if (AskOnDependencyFailure && !_isCancelled)
+                    {
+                        string errMsg = spec.IsEcureuil
+                            ? string.Format(Resources.depDownloadError, depName, appName)
+                            : string.Format(Resources.depDownloadUrlError, downloadUrl, appName);
+                        return PromptContinueOnMissing(errMsg, Resources.depDownloadErrorTitle);
+                    }
+                    return false;
+            }
+
+            bool done = false;
+            SetProgressMarquee(true);
+            try
+            {
                 if (spec.Action == DependencyAction.Install)
                 {
                     UpdateStatusUI(string.Format(Resources.depInstalling, depName));
@@ -525,12 +576,12 @@ namespace Ecureuil
                         if (targetApp == null)
                         {
                             targetApp = new AppModel();
-                            targetApp.id = "dep_" + Guid.NewGuid().ToString("N").Substring(0, 8);
+                            targetApp.id = DependencyHelper.StableId(spec.HttpUrl);   // id stabile
                             targetApp.name = Path.GetFileNameWithoutExtension(origFileName);
                             targetApp.fileType = fileType;
                             targetApp.isPortable = false;
                         }
-                        _installerService.InstallApp(targetApp, depTempPath);
+                        done = _installerService.InstallApp(targetApp, depTempPath);
                     }
                 }
                 else
@@ -541,21 +592,15 @@ namespace Ecureuil
                     UpdateStatusUI(statusMsg);
                     if (_installerService != null)
                     {
-                        _installerService.DeployDependency(depTempPath, spec.Action, mainAppTargetFolder, origFileName);
+                        done = _installerService.DeployDependency(depTempPath, spec.Action, mainAppTargetFolder, origFileName);
                     }
                 }
-                SetProgressMarquee(false);
-                return true;
             }
-            else if (!_isCancelled)
+            finally
             {
-                string errMsg = (spec.IsEcureuil)
-                    ? string.Format(Resources.depDownloadError, depName, appName)
-                    : string.Format(Resources.depDownloadUrlError, downloadUrl, appName);
-                return PromptContinueOnMissing(errMsg, Resources.depDownloadErrorTitle);
+                SetProgressMarquee(false);
             }
-
-            return false;
+            return done;
         }
 
         private bool PromptContinueOnMissing(string message, string title)
