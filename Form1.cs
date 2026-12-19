@@ -421,11 +421,16 @@ namespace Ecureuil
 
                 if (string.IsNullOrEmpty(indexJson))
                 {
-                    indexJson = _downloadService.DownloadString(sm.url);
-                    if (!string.IsNullOrEmpty(indexJson) && _cacheManager != null)
+                    try
                     {
-                        _cacheManager.SaveSourceCatalogCache(cacheKey, indexJson);
-                    }
+                        indexJson = _downloadService.DownloadString(sm.url);
+                        if (!string.IsNullOrEmpty(indexJson) && _cacheManager != null)
+                        {
+                            List<AppModel> probe = _catalogManager.ParseIndexJson(indexJson);
+                            if (probe != null && probe.Count > 0) _cacheManager.SaveSourceCatalogCache(cacheKey, indexJson);
+                            else indexJson = null;
+                        }
+                    } catch { indexJson = null;  }
                 }
 
                 if (string.IsNullOrEmpty(indexJson) && _cacheManager != null)

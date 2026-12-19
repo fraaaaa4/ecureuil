@@ -267,7 +267,14 @@ namespace Ecureuil
                 string cachedJson = null;
                 if (_cacheManager != null && !string.IsNullOrEmpty(cacheKey))
                 {
-                    try { cachedJson = _cacheManager.LoadSourceCatalogCache(cacheKey); } catch { }
+                    try
+                    {
+                        if (_cacheManager.isSourceCacheValid(cacheKey, TimeSpan.FromHours(Ecureuil.Properties.Settings.Default.maxAge)))
+                        {
+                            cachedJson = _cacheManager.LoadSourceCatalogCache(cacheKey);
+                        }
+                    }
+                    catch { }
                 }
 
                 if (!string.IsNullOrEmpty(cachedJson))
@@ -291,13 +298,14 @@ namespace Ecureuil
                         string indexJson = _downloadService.DownloadString(_model.url);
                         if (!string.IsNullOrEmpty(indexJson))
                         {
-                            if (_cacheManager != null && !string.IsNullOrEmpty(cacheKey))
+                            CatalogManager cm = new CatalogManager();
+                            List<AppModel> fetchedApps = cm.ParseIndexJson(indexJson);
+
+                            if (fetchedApps != null && fetchedApps.Count > 0 && _cacheManager != null && !string.IsNullOrEmpty(cacheKey))
                             {
                                 try { _cacheManager.SaveSourceCatalogCache(cacheKey, indexJson); } catch { }
                             }
 
-                            CatalogManager cm = new CatalogManager();
-                            List<AppModel> fetchedApps = cm.ParseIndexJson(indexJson);
                             if (fetchedApps != null && fetchedApps.Count > 0)
                             {
                                 if (!this.IsDisposed && this.IsHandleCreated)
@@ -810,7 +818,7 @@ namespace Ecureuil
                         // Save updated catalog cache and individual app caches
                         if (_cacheManager != null)
                         {
-                            if (!string.IsNullOrEmpty(sId))
+                            if (!string.IsNullOrEmpty(sId) && freshApps != null && freshApps.Count > 0)
                             {
                                 _cacheManager.SaveSourceCatalogCache(sId, json);
                             }

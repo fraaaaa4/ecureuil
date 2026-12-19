@@ -108,9 +108,9 @@ namespace Ecureuil
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericCaheValid)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // tabControl1
-            // 
+            //
             this.tabControl1.Controls.Add(this.cacheTab);
             this.tabControl1.Controls.Add(this.installTab);
             this.tabControl1.Controls.Add(this.fileTab);
@@ -120,9 +120,9 @@ namespace Ecureuil
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(380, 430);
             this.tabControl1.TabIndex = 0;
-            // 
+            //
             // cacheTab
-            // 
+            //
             this.cacheTab.Controls.Add(this.cacheInvalidExplain);
             this.cacheTab.Controls.Add(this.numericCaheValid);
             this.cacheTab.Controls.Add(this.cacheInvalidLabel1);
@@ -134,9 +134,9 @@ namespace Ecureuil
             this.cacheTab.TabIndex = 0;
             this.cacheTab.Text = "Cache";
             this.cacheTab.UseVisualStyleBackColor = true;
-            // 
+            //
             // sizeGroupBox
-            // 
+            //
             this.sizeGroupBox.Controls.Add(this.selectAllButton);
             this.sizeGroupBox.Controls.Add(this.enableCacheLabel);
             this.sizeGroupBox.Controls.Add(this.enableCacheCheckbox);
@@ -150,9 +150,9 @@ namespace Ecureuil
             this.sizeGroupBox.TabIndex = 0;
             this.sizeGroupBox.TabStop = false;
             this.sizeGroupBox.Text = "Cache";
-            // 
+            //
             // selectAllButton
-            // 
+            //
             this.selectAllButton.Location = new System.Drawing.Point(94, 303);
             this.selectAllButton.Name = "selectAllButton";
             this.selectAllButton.Size = new System.Drawing.Size(70, 25);
@@ -160,18 +160,18 @@ namespace Ecureuil
             this.selectAllButton.Text = "Select all";
             this.selectAllButton.UseVisualStyleBackColor = true;
             this.selectAllButton.Click += new System.EventHandler(this.selectAllButton_Click);
-            // 
+            //
             // enableCacheLabel
-            // 
+            //
             this.enableCacheLabel.Location = new System.Drawing.Point(10, 37);
             this.enableCacheLabel.Name = "enableCacheLabel";
             this.enableCacheLabel.Size = new System.Drawing.Size(336, 26);
             this.enableCacheLabel.TabIndex = 5;
             this.enableCacheLabel.Text = "If enabled, Ecureuil saves locally sources and app data you\'ve opened previously." +
                 "";
-            // 
+            //
             // enableCacheCheckbox
-            // 
+            //
             this.enableCacheCheckbox.AutoSize = true;
             this.enableCacheCheckbox.Location = new System.Drawing.Point(14, 19);
             this.enableCacheCheckbox.Name = "enableCacheCheckbox";
@@ -180,9 +180,9 @@ namespace Ecureuil
             this.enableCacheCheckbox.Text = "Enable cache";
             this.enableCacheCheckbox.UseVisualStyleBackColor = true;
             this.enableCacheCheckbox.CheckedChanged += new System.EventHandler(this.enableCacheCheckbox_CheckedChanged);
-            // 
+            //
             // cacheInnerTabControl
-            // 
+            //
             this.cacheInnerTabControl.Controls.Add(this.sourcesTab);
             this.cacheInnerTabControl.Controls.Add(this.appsTab);
             this.cacheInnerTabControl.Location = new System.Drawing.Point(10, 72);
@@ -190,9 +190,9 @@ namespace Ecureuil
             this.cacheInnerTabControl.SelectedIndex = 0;
             this.cacheInnerTabControl.Size = new System.Drawing.Size(336, 223);
             this.cacheInnerTabControl.TabIndex = 0;
-            // 
+            //
             // sourcesTab
-            // 
+            //
             this.sourcesTab.Controls.Add(this.sourcesCacheListView);
             this.sourcesTab.Location = new System.Drawing.Point(4, 22);
             this.sourcesTab.Name = "sourcesTab";
@@ -201,9 +201,9 @@ namespace Ecureuil
             this.sourcesTab.TabIndex = 0;
             this.sourcesTab.Text = "Sources";
             this.sourcesTab.UseVisualStyleBackColor = true;
-            // 
+            //
             // sourcesCacheListView
-            // 
+            //
             this.sourcesCacheListView.CheckBoxes = true;
             this.sourcesCacheListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.colSourceHeaderName,
@@ -218,24 +218,24 @@ namespace Ecureuil
             this.sourcesCacheListView.TabIndex = 0;
             this.sourcesCacheListView.UseCompatibleStateImageBehavior = false;
             this.sourcesCacheListView.View = System.Windows.Forms.View.Details;
-            // 
+            //
             // colSourceHeaderName
-            // 
+            //
             this.colSourceHeaderName.Text = "Name";
             this.colSourceHeaderName.Width = 140;
-            // 
+            //
             // colSourceHeaderUpdated
-            // 
+            //
             this.colSourceHeaderUpdated.Text = "Last updated";
             this.colSourceHeaderUpdated.Width = 110;
-            // 
+            //
             // colSourceHeaderSize
-            // 
+            //
             this.colSourceHeaderSize.Text = "Size";
             this.colSourceHeaderSize.Width = 65;
-            // 
+            //
             // appsTab
-            // 
+            //
             this.appsTab.Controls.Add(this.appsCacheListView);
             this.appsTab.Location = new System.Drawing.Point(4, 22);
             this.appsTab.Name = "appsTab";
@@ -244,9 +244,9 @@ namespace Ecureuil
             this.appsTab.TabIndex = 1;
             this.appsTab.Text = "Apps";
             this.appsTab.UseVisualStyleBackColor = true;
-            // 
+            //
             // appsCacheListView
-            // 
+            //
             this.appsCacheListView.CheckBoxes = true;
             this.appsCacheListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.colAppHeaderName,
@@ -261,24 +261,24 @@ namespace Ecureuil
             this.appsCacheListView.TabIndex = 0;
             this.appsCacheListView.UseCompatibleStateImageBehavior = false;
             this.appsCacheListView.View = System.Windows.Forms.View.Details;
-            // 
+            //
             // colAppHeaderName
-            // 
+            //
             this.colAppHeaderName.Text = "Name";
             this.colAppHeaderName.Width = 140;
-            // 
+            //
             // colAppHeaderUpdated
-            // 
+            //
             this.colAppHeaderUpdated.Text = "Last updated";
             this.colAppHeaderUpdated.Width = 110;
-            // 
+            //
             // colAppHeaderSize
-            // 
+            //
             this.colAppHeaderSize.Text = "Size";
             this.colAppHeaderSize.Width = 65;
-            // 
+            //
             // refreshCacheButton
-            // 
+            //
             this.refreshCacheButton.Location = new System.Drawing.Point(170, 303);
             this.refreshCacheButton.Name = "refreshCacheButton";
             this.refreshCacheButton.Size = new System.Drawing.Size(70, 25);
@@ -286,9 +286,9 @@ namespace Ecureuil
             this.refreshCacheButton.Text = "Refresh";
             this.refreshCacheButton.UseVisualStyleBackColor = true;
             this.refreshCacheButton.Click += new System.EventHandler(this.refreshCacheButton_Click);
-            // 
+            //
             // deleteCacheButton
-            // 
+            //
             this.deleteCacheButton.Location = new System.Drawing.Point(246, 303);
             this.deleteCacheButton.Name = "deleteCacheButton";
             this.deleteCacheButton.Size = new System.Drawing.Size(100, 25);
@@ -296,18 +296,18 @@ namespace Ecureuil
             this.deleteCacheButton.Text = "Delete selected";
             this.deleteCacheButton.UseVisualStyleBackColor = true;
             this.deleteCacheButton.Click += new System.EventHandler(this.deleteCacheButton_Click);
-            // 
+            //
             // selectedCacheSizeLabel
-            // 
+            //
             this.selectedCacheSizeLabel.AutoSize = true;
             this.selectedCacheSizeLabel.Location = new System.Drawing.Point(12, 309);
             this.selectedCacheSizeLabel.Name = "selectedCacheSizeLabel";
             this.selectedCacheSizeLabel.Size = new System.Drawing.Size(49, 13);
             this.selectedCacheSizeLabel.TabIndex = 1;
             this.selectedCacheSizeLabel.Text = "Size: 0 B";
-            // 
+            //
             // installTab
-            // 
+            //
             this.installTab.Controls.Add(this.desktopGroup);
             this.installTab.Controls.Add(this.startGroup);
             this.installTab.Controls.Add(this.installingGroup);
@@ -318,9 +318,9 @@ namespace Ecureuil
             this.installTab.TabIndex = 1;
             this.installTab.Text = "Installation";
             this.installTab.UseVisualStyleBackColor = true;
-            // 
+            //
             // desktopGroup
-            // 
+            //
             this.desktopGroup.Controls.Add(this.desktopLabel);
             this.desktopGroup.Controls.Add(this.desktopCheckbox);
             this.desktopGroup.Location = new System.Drawing.Point(8, 270);
@@ -329,18 +329,18 @@ namespace Ecureuil
             this.desktopGroup.TabIndex = 13;
             this.desktopGroup.TabStop = false;
             this.desktopGroup.Text = "Desktop";
-            // 
+            //
             // desktopLabel
-            // 
+            //
             this.desktopLabel.Location = new System.Drawing.Point(14, 38);
             this.desktopLabel.Name = "desktopLabel";
             this.desktopLabel.Size = new System.Drawing.Size(327, 26);
             this.desktopLabel.TabIndex = 6;
             this.desktopLabel.Text = "If enabled, Ecureuil creates a link of your installed app directly in your Deskto" +
                 "p. Note that this works only with portable apps.";
-            // 
+            //
             // desktopCheckbox
-            // 
+            //
             this.desktopCheckbox.AutoSize = true;
             this.desktopCheckbox.Location = new System.Drawing.Point(17, 19);
             this.desktopCheckbox.Name = "desktopCheckbox";
@@ -348,9 +348,9 @@ namespace Ecureuil
             this.desktopCheckbox.TabIndex = 0;
             this.desktopCheckbox.Text = "Add to my Desktop a link to the program";
             this.desktopCheckbox.UseVisualStyleBackColor = true;
-            // 
+            //
             // startGroup
-            // 
+            //
             this.startGroup.Controls.Add(this.startMenuLabel);
             this.startGroup.Controls.Add(this.startMenuCheck);
             this.startGroup.Location = new System.Drawing.Point(8, 185);
@@ -359,18 +359,18 @@ namespace Ecureuil
             this.startGroup.TabIndex = 12;
             this.startGroup.TabStop = false;
             this.startGroup.Text = "Start Menu";
-            // 
+            //
             // startMenuLabel
-            // 
+            //
             this.startMenuLabel.Location = new System.Drawing.Point(14, 38);
             this.startMenuLabel.Name = "startMenuLabel";
             this.startMenuLabel.Size = new System.Drawing.Size(327, 26);
             this.startMenuLabel.TabIndex = 6;
             this.startMenuLabel.Text = "If enabled, Ecureuil creates a link of your installed app directly in your Start " +
                 "menu. Note that this works only with portable apps.";
-            // 
+            //
             // startMenuCheck
-            // 
+            //
             this.startMenuCheck.AutoSize = true;
             this.startMenuCheck.Location = new System.Drawing.Point(17, 19);
             this.startMenuCheck.Name = "startMenuCheck";
@@ -379,9 +379,9 @@ namespace Ecureuil
             this.startMenuCheck.Text = "Add to my Start menu a link to the program";
             this.startMenuCheck.UseVisualStyleBackColor = true;
             this.startMenuCheck.CheckedChanged += new System.EventHandler(this.startMenuCheck_CheckedChanged);
-            // 
+            //
             // installingGroup
-            // 
+            //
             this.installingGroup.Controls.Add(this.browseButton);
             this.installingGroup.Controls.Add(this.textBox1);
             this.installingGroup.Controls.Add(this.installRadio2);
@@ -395,9 +395,9 @@ namespace Ecureuil
             this.installingGroup.TabIndex = 1;
             this.installingGroup.TabStop = false;
             this.installingGroup.Text = "Installation";
-            // 
+            //
             // browseButton
-            // 
+            //
             this.browseButton.Location = new System.Drawing.Point(266, 130);
             this.browseButton.Name = "browseButton";
             this.browseButton.Size = new System.Drawing.Size(75, 23);
@@ -405,17 +405,17 @@ namespace Ecureuil
             this.browseButton.Text = "Browse";
             this.browseButton.UseVisualStyleBackColor = true;
             this.browseButton.Click += new System.EventHandler(this.browseButton_Click);
-            // 
+            //
             // textBox1
-            // 
+            //
             this.textBox1.Location = new System.Drawing.Point(36, 132);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(224, 20);
             this.textBox1.TabIndex = 10;
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
+            //
             // installRadio2
-            // 
+            //
             this.installRadio2.AutoSize = true;
             this.installRadio2.Location = new System.Drawing.Point(17, 111);
             this.installRadio2.Name = "installRadio2";
@@ -425,18 +425,18 @@ namespace Ecureuil
             this.installRadio2.Text = "Custom installation path";
             this.installRadio2.UseVisualStyleBackColor = true;
             this.installRadio2.CheckedChanged += new System.EventHandler(this.installRadio2_CheckedChanged);
-            // 
+            //
             // installLabel3
-            // 
+            //
             this.installLabel3.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.installLabel3.Location = new System.Drawing.Point(34, 84);
             this.installLabel3.Name = "installLabel3";
             this.installLabel3.Size = new System.Drawing.Size(304, 24);
             this.installLabel3.TabIndex = 8;
             this.installLabel3.Text = "Current default installation path:";
-            // 
+            //
             // label1nstallLabel2
-            // 
+            //
             this.label1nstallLabel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1nstallLabel2.Location = new System.Drawing.Point(34, 57);
             this.label1nstallLabel2.Name = "label1nstallLabel2";
@@ -444,9 +444,9 @@ namespace Ecureuil
             this.label1nstallLabel2.TabIndex = 7;
             this.label1nstallLabel2.Text = "Installed files will be saved in an EcureuilApps folder, inside your Program File" +
                 "s program.";
-            // 
+            //
             // installRadio1
-            // 
+            //
             this.installRadio1.AutoSize = true;
             this.installRadio1.Location = new System.Drawing.Point(17, 39);
             this.installRadio1.Name = "installRadio1";
@@ -456,17 +456,17 @@ namespace Ecureuil
             this.installRadio1.Text = "Default installation path";
             this.installRadio1.UseVisualStyleBackColor = true;
             this.installRadio1.CheckedChanged += new System.EventHandler(this.installRadio1_CheckedChanged);
-            // 
+            //
             // installationLabel1
-            // 
+            //
             this.installationLabel1.Location = new System.Drawing.Point(14, 19);
             this.installationLabel1.Name = "installationLabel1";
             this.installationLabel1.Size = new System.Drawing.Size(324, 17);
             this.installationLabel1.TabIndex = 5;
             this.installationLabel1.Text = "Directory in which the installation files are saved:";
-            // 
+            //
             // fileTab
-            // 
+            //
             this.fileTab.Controls.Add(this.screenshotFileGroupbox);
             this.fileTab.Controls.Add(this.installedFileGroupbox);
             this.fileTab.Controls.Add(this.cacheFileGroupBox);
@@ -476,9 +476,9 @@ namespace Ecureuil
             this.fileTab.TabIndex = 2;
             this.fileTab.Text = "Files and folders";
             this.fileTab.UseVisualStyleBackColor = true;
-            // 
+            //
             // screenshotFileGroupbox
-            // 
+            //
             this.screenshotFileGroupbox.Controls.Add(this.screenshotFileDefaultButton);
             this.screenshotFileGroupbox.Controls.Add(this.screenshotExploreButton);
             this.screenshotFileGroupbox.Controls.Add(this.screenshotFileBrowse);
@@ -490,9 +490,9 @@ namespace Ecureuil
             this.screenshotFileGroupbox.TabIndex = 6;
             this.screenshotFileGroupbox.TabStop = false;
             this.screenshotFileGroupbox.Text = "Screenshots";
-            // 
+            //
             // screenshotFileDefaultButton
-            // 
+            //
             this.screenshotFileDefaultButton.Location = new System.Drawing.Point(17, 68);
             this.screenshotFileDefaultButton.Name = "screenshotFileDefaultButton";
             this.screenshotFileDefaultButton.Size = new System.Drawing.Size(117, 23);
@@ -500,9 +500,9 @@ namespace Ecureuil
             this.screenshotFileDefaultButton.Text = "Restore to default";
             this.screenshotFileDefaultButton.UseVisualStyleBackColor = true;
             this.screenshotFileDefaultButton.Click += new System.EventHandler(this.screenshotFileDefaultButton_Click);
-            // 
+            //
             // screenshotExploreButton
-            // 
+            //
             this.screenshotExploreButton.Location = new System.Drawing.Point(177, 68);
             this.screenshotExploreButton.Name = "screenshotExploreButton";
             this.screenshotExploreButton.Size = new System.Drawing.Size(75, 23);
@@ -510,9 +510,9 @@ namespace Ecureuil
             this.screenshotExploreButton.Text = "Explore";
             this.screenshotExploreButton.UseVisualStyleBackColor = true;
             this.screenshotExploreButton.Click += new System.EventHandler(this.screenshotExploreButton_Click);
-            // 
+            //
             // screenshotFileBrowse
-            // 
+            //
             this.screenshotFileBrowse.Location = new System.Drawing.Point(258, 68);
             this.screenshotFileBrowse.Name = "screenshotFileBrowse";
             this.screenshotFileBrowse.Size = new System.Drawing.Size(75, 23);
@@ -520,26 +520,26 @@ namespace Ecureuil
             this.screenshotFileBrowse.Text = "Browse";
             this.screenshotFileBrowse.UseVisualStyleBackColor = true;
             this.screenshotFileBrowse.Click += new System.EventHandler(this.screenshotFileBrowse_Click);
-            // 
+            //
             // screenshotFileTextbox
-            // 
+            //
             this.screenshotFileTextbox.Location = new System.Drawing.Point(17, 42);
             this.screenshotFileTextbox.Name = "screenshotFileTextbox";
             this.screenshotFileTextbox.Size = new System.Drawing.Size(316, 20);
             this.screenshotFileTextbox.TabIndex = 1;
             this.screenshotFileTextbox.TextChanged += new System.EventHandler(this.screenshotFileTextbox_TextChanged);
-            // 
+            //
             // screenshotFileLabel
-            // 
+            //
             this.screenshotFileLabel.AutoSize = true;
             this.screenshotFileLabel.Location = new System.Drawing.Point(14, 26);
             this.screenshotFileLabel.Name = "screenshotFileLabel";
             this.screenshotFileLabel.Size = new System.Drawing.Size(136, 13);
             this.screenshotFileLabel.TabIndex = 0;
             this.screenshotFileLabel.Text = "Path of saved screenshots:";
-            // 
+            //
             // installedFileGroupbox
-            // 
+            //
             this.installedFileGroupbox.Controls.Add(this.installedFileDefault);
             this.installedFileGroupbox.Controls.Add(this.installedFileExplore);
             this.installedFileGroupbox.Controls.Add(this.installedFileBrowse);
@@ -551,9 +551,9 @@ namespace Ecureuil
             this.installedFileGroupbox.TabIndex = 5;
             this.installedFileGroupbox.TabStop = false;
             this.installedFileGroupbox.Text = "Installed files";
-            // 
+            //
             // installedFileDefault
-            // 
+            //
             this.installedFileDefault.Location = new System.Drawing.Point(17, 68);
             this.installedFileDefault.Name = "installedFileDefault";
             this.installedFileDefault.Size = new System.Drawing.Size(117, 23);
@@ -561,9 +561,9 @@ namespace Ecureuil
             this.installedFileDefault.Text = "Restore to default";
             this.installedFileDefault.UseVisualStyleBackColor = true;
             this.installedFileDefault.Click += new System.EventHandler(this.installedFileDefault_Click);
-            // 
+            //
             // installedFileExplore
-            // 
+            //
             this.installedFileExplore.Location = new System.Drawing.Point(177, 68);
             this.installedFileExplore.Name = "installedFileExplore";
             this.installedFileExplore.Size = new System.Drawing.Size(75, 23);
@@ -571,9 +571,9 @@ namespace Ecureuil
             this.installedFileExplore.Text = "Explore";
             this.installedFileExplore.UseVisualStyleBackColor = true;
             this.installedFileExplore.Click += new System.EventHandler(this.installedFileExplore_Click);
-            // 
+            //
             // installedFileBrowse
-            // 
+            //
             this.installedFileBrowse.Location = new System.Drawing.Point(258, 68);
             this.installedFileBrowse.Name = "installedFileBrowse";
             this.installedFileBrowse.Size = new System.Drawing.Size(75, 23);
@@ -581,26 +581,26 @@ namespace Ecureuil
             this.installedFileBrowse.Text = "Browse";
             this.installedFileBrowse.UseVisualStyleBackColor = true;
             this.installedFileBrowse.Click += new System.EventHandler(this.installedFileBrowse_Click);
-            // 
+            //
             // textBox2
-            // 
+            //
             this.textBox2.Location = new System.Drawing.Point(17, 42);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(316, 20);
             this.textBox2.TabIndex = 1;
             this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
-            // 
+            //
             // installedFileLabel
-            // 
+            //
             this.installedFileLabel.AutoSize = true;
             this.installedFileLabel.Location = new System.Drawing.Point(14, 26);
             this.installedFileLabel.Name = "installedFileLabel";
             this.installedFileLabel.Size = new System.Drawing.Size(111, 13);
             this.installedFileLabel.TabIndex = 0;
             this.installedFileLabel.Text = "Path of installed apps:";
-            // 
+            //
             // cacheFileGroupBox
-            // 
+            //
             this.cacheFileGroupBox.Controls.Add(this.defaultCacheFile);
             this.cacheFileGroupBox.Controls.Add(this.exploreCacheFileButton);
             this.cacheFileGroupBox.Controls.Add(this.browseCacheFile);
@@ -612,9 +612,9 @@ namespace Ecureuil
             this.cacheFileGroupBox.TabIndex = 0;
             this.cacheFileGroupBox.TabStop = false;
             this.cacheFileGroupBox.Text = "Cache";
-            // 
+            //
             // defaultCacheFile
-            // 
+            //
             this.defaultCacheFile.Location = new System.Drawing.Point(17, 68);
             this.defaultCacheFile.Name = "defaultCacheFile";
             this.defaultCacheFile.Size = new System.Drawing.Size(117, 23);
@@ -622,9 +622,9 @@ namespace Ecureuil
             this.defaultCacheFile.Text = "Restore to default";
             this.defaultCacheFile.UseVisualStyleBackColor = true;
             this.defaultCacheFile.Click += new System.EventHandler(this.defaultCacheFile_Click);
-            // 
+            //
             // exploreCacheFileButton
-            // 
+            //
             this.exploreCacheFileButton.Location = new System.Drawing.Point(177, 68);
             this.exploreCacheFileButton.Name = "exploreCacheFileButton";
             this.exploreCacheFileButton.Size = new System.Drawing.Size(75, 23);
@@ -632,9 +632,9 @@ namespace Ecureuil
             this.exploreCacheFileButton.Text = "Explore";
             this.exploreCacheFileButton.UseVisualStyleBackColor = true;
             this.exploreCacheFileButton.Click += new System.EventHandler(this.exploreCacheFileButton_Click);
-            // 
+            //
             // browseCacheFile
-            // 
+            //
             this.browseCacheFile.Location = new System.Drawing.Point(258, 68);
             this.browseCacheFile.Name = "browseCacheFile";
             this.browseCacheFile.Size = new System.Drawing.Size(75, 23);
@@ -642,26 +642,26 @@ namespace Ecureuil
             this.browseCacheFile.Text = "Browse";
             this.browseCacheFile.UseVisualStyleBackColor = true;
             this.browseCacheFile.Click += new System.EventHandler(this.browseCacheFile_Click);
-            // 
+            //
             // cacheFileTextbox
-            // 
+            //
             this.cacheFileTextbox.Location = new System.Drawing.Point(17, 42);
             this.cacheFileTextbox.Name = "cacheFileTextbox";
             this.cacheFileTextbox.Size = new System.Drawing.Size(316, 20);
             this.cacheFileTextbox.TabIndex = 1;
             this.cacheFileTextbox.TextChanged += new System.EventHandler(this.cacheFileTextbox_TextChanged);
-            // 
+            //
             // cacheFileLabel
-            // 
+            //
             this.cacheFileLabel.AutoSize = true;
             this.cacheFileLabel.Location = new System.Drawing.Point(14, 26);
             this.cacheFileLabel.Name = "cacheFileLabel";
             this.cacheFileLabel.Size = new System.Drawing.Size(223, 13);
             this.cacheFileLabel.TabIndex = 0;
             this.cacheFileLabel.Text = "Path of stored cache items (data and images):";
-            // 
+            //
             // panel1
-            // 
+            //
             this.panel1.Controls.Add(this.OKButton);
             this.panel1.Controls.Add(this.CancelButton);
             this.panel1.Controls.Add(this.ApplyButton);
@@ -670,9 +670,9 @@ namespace Ecureuil
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(380, 39);
             this.panel1.TabIndex = 1;
-            // 
+            //
             // OKButton
-            // 
+            //
             this.OKButton.Location = new System.Drawing.Point(131, 8);
             this.OKButton.Name = "OKButton";
             this.OKButton.Size = new System.Drawing.Size(75, 23);
@@ -680,9 +680,9 @@ namespace Ecureuil
             this.OKButton.Text = "OK";
             this.OKButton.UseVisualStyleBackColor = true;
             this.OKButton.Click += new System.EventHandler(this.OKButton_Click);
-            // 
+            //
             // CancelButton
-            // 
+            //
             this.CancelButton.Location = new System.Drawing.Point(212, 8);
             this.CancelButton.Name = "CancelButton";
             this.CancelButton.Size = new System.Drawing.Size(75, 23);
@@ -690,9 +690,9 @@ namespace Ecureuil
             this.CancelButton.Text = "Cancel";
             this.CancelButton.UseVisualStyleBackColor = true;
             this.CancelButton.Click += new System.EventHandler(this.CancelButton_Click);
-            // 
+            //
             // ApplyButton
-            // 
+            //
             this.ApplyButton.Location = new System.Drawing.Point(293, 8);
             this.ApplyButton.Name = "ApplyButton";
             this.ApplyButton.Size = new System.Drawing.Size(75, 23);
@@ -700,25 +700,26 @@ namespace Ecureuil
             this.ApplyButton.Text = "Apply";
             this.ApplyButton.UseVisualStyleBackColor = true;
             this.ApplyButton.Click += new System.EventHandler(this.ApplyButton_Click);
-            // 
+            //
             // cacheInvalidLabel1
-            // 
+            //
             this.cacheInvalidLabel1.Location = new System.Drawing.Point(12, 354);
             this.cacheInvalidLabel1.Name = "cacheInvalidLabel1";
             this.cacheInvalidLabel1.Size = new System.Drawing.Size(336, 26);
             this.cacheInvalidLabel1.TabIndex = 7;
             this.cacheInvalidLabel1.Text = "A cache should be deemed as invalid after                     hour(s).";
-            // 
+            //
             // numericCaheValid
-            // 
+            //
             this.numericCaheValid.Location = new System.Drawing.Point(225, 351);
             this.numericCaheValid.Name = "numericCaheValid";
             this.numericCaheValid.Size = new System.Drawing.Size(44, 20);
+            this.numericCaheValid.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numericCaheValid.TabIndex = 9;
             this.numericCaheValid.ValueChanged += new System.EventHandler(this.numericCaheValid_ValueChanged);
-            // 
+            //
             // cacheInvalidExplain
-            // 
+            //
             this.cacheInvalidExplain.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cacheInvalidExplain.Location = new System.Drawing.Point(13, 372);
             this.cacheInvalidExplain.Name = "cacheInvalidExplain";
@@ -726,9 +727,9 @@ namespace Ecureuil
             this.cacheInvalidExplain.TabIndex = 10;
             this.cacheInvalidExplain.Text = "When the time set here passes, next time Ecureuil loads again, it\'ll try to refre" +
                 "sh its cache.";
-            // 
+            //
             // settings
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(380, 469);

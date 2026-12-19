@@ -440,11 +440,10 @@ namespace Ecureuil
                                 string newIndexJson = downloadService.DownloadString(sm.url);
                                 if (!string.IsNullOrEmpty(newIndexJson) && cache != null)
                                 {
-                                    cache.SaveSourceCatalogCache(srcId, newIndexJson);
-
                                     List<AppModel> parsedApps = catalogManager.ParseIndexJson(newIndexJson);
-                                    if (parsedApps != null)
+                                    if (parsedApps != null && parsedApps.Count > 0)
                                     {
+                                        cache.SaveSourceCatalogCache(srcId, newIndexJson);
                                         for (int a = 0; a < parsedApps.Count; a++)
                                         {
                                             AppModel app = parsedApps[a];
