@@ -89,6 +89,7 @@ namespace Ecureuil
             // 
             // appIcon
             // 
+            this.appIcon.Image = global::Ecureuil.Properties.Resources.Ecureuil_about;
             this.appIcon.Location = new System.Drawing.Point(15, 9);
             this.appIcon.Name = "appIcon";
             this.appIcon.Size = new System.Drawing.Size(40, 40);

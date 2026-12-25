@@ -14,12 +14,14 @@ namespace Ecureuil
         {
             try
             {
+                System.Net.ServicePointManager.DefaultConnectionLimit = 10;
                 System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072 | (System.Net.SecurityProtocolType)768 | System.Net.SecurityProtocolType.Tls | System.Net.SecurityProtocolType.Ssl3;
             }
             catch { }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            ToolStripManager.RenderMode = ToolStripManagerRenderMode.System;
             Application.Run(new mainWindow());
         }
     }

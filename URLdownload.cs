@@ -38,9 +38,17 @@ namespace Ecureuil
 
         private List<AppModel> _loadedApps = null;
         private CacheManager _cacheManager = null;
-        public List<string> SelectedDependencies { get; set; }
+        private List<string> _selectedDependencies;
+        public List<string> SelectedDependencies {
+            get { return _selectedDependencies; }
+            set { _selectedDependencies = value; }
+        }
         private List<string> _failedDeps = new List<string>();
-        public bool AskOnDependencyFailure { get; set; }
+        private bool _askOnDependencyFailure;
+        public bool AskOnDependencyFailure {
+            get { return _askOnDependencyFailure; }
+            set { _askOnDependencyFailure = value; }
+        }
 
         public URLdownload(String _appName, String _sourceName, String _downloadURL, String _extension, String _dateOriginal, String _dateUpload, long _sizeItem)
         {

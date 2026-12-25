@@ -49,6 +49,10 @@ namespace Ecureuil
             this.sourceAppsTab = new System.Windows.Forms.TabPage();
             this.sourcesAppList = new System.Windows.Forms.ListView();
             this.appsToolStrip = new System.Windows.Forms.ToolStrip();
+            this.sourceLinksTab = new System.Windows.Forms.TabPage();
+            this.appSameCategoryList = new System.Windows.Forms.ListView();
+            this.appSimilarText = new System.Windows.Forms.Label();
+            this.appSourceTabText = new System.Windows.Forms.Label();
             this.OrderBy = new System.Windows.Forms.ToolStripLabel();
             this.orderByComboBox = new System.Windows.Forms.ToolStripComboBox();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
@@ -61,10 +65,6 @@ namespace Ecureuil
             this.detailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.listToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.sourceLinksTab = new System.Windows.Forms.TabPage();
-            this.appSameCategoryList = new System.Windows.Forms.ListView();
-            this.appSimilarText = new System.Windows.Forms.Label();
-            this.appSourceTabText = new System.Windows.Forms.Label();
             this.appScreenshots = new System.Windows.Forms.FlowLayoutPanel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -78,9 +78,7 @@ namespace Ecureuil
             this.detailsBanner.SuspendLayout();
             this.sourceAdditional.SuspendLayout();
             this.sourceAppsTab.SuspendLayout();
-            this.appsToolStrip.SuspendLayout();
             this.sourceLinksTab.SuspendLayout();
-            this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // sourceBanner
@@ -304,10 +302,56 @@ namespace Ecureuil
             this.appsToolStrip.TabIndex = 2;
             this.appsToolStrip.Text = "toolStrip1";
             // 
+            // sourceLinksTab
+            // 
+            this.sourceLinksTab.Controls.Add(this.appSameCategoryList);
+            this.sourceLinksTab.Controls.Add(this.appSimilarText);
+            this.sourceLinksTab.Controls.Add(this.appSourceTabText);
+            this.sourceLinksTab.Location = new System.Drawing.Point(4, 22);
+            this.sourceLinksTab.Name = "sourceLinksTab";
+            this.sourceLinksTab.Size = new System.Drawing.Size(478, 133);
+            this.sourceLinksTab.TabIndex = 2;
+            this.sourceLinksTab.Text = "Creator links";
+            this.sourceLinksTab.UseVisualStyleBackColor = true;
+            // 
+            // appSameCategoryList
+            // 
+            this.appSameCategoryList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+                        | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.appSameCategoryList.FullRowSelect = true;
+            this.appSameCategoryList.Location = new System.Drawing.Point(12, 45);
+            this.appSameCategoryList.Name = "appSameCategoryList";
+            this.appSameCategoryList.Size = new System.Drawing.Size(456, 101);
+            this.appSameCategoryList.TabIndex = 20;
+            this.appSameCategoryList.UseCompatibleStateImageBehavior = false;
+            this.appSameCategoryList.View = System.Windows.Forms.View.Details;
+            this.appSameCategoryList.DoubleClick += new System.EventHandler(this.appSameCategoryList_DoubleClick);
+            // 
+            // appSimilarText
+            // 
+            this.appSimilarText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.appSimilarText.Location = new System.Drawing.Point(12, 26);
+            this.appSimilarText.Name = "appSimilarText";
+            this.appSimilarText.Size = new System.Drawing.Size(454, 15);
+            this.appSimilarText.TabIndex = 19;
+            this.appSimilarText.Text = "Apps from the same category and source:";
+            // 
+            // appSourceTabText
+            // 
+            this.appSourceTabText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.appSourceTabText.Location = new System.Drawing.Point(12, 9);
+            this.appSourceTabText.Name = "appSourceTabText";
+            this.appSourceTabText.Size = new System.Drawing.Size(454, 15);
+            this.appSourceTabText.TabIndex = 1;
+            this.appSourceTabText.Text = "The app comes from $ source, from $ category.";
+            // 
             // OrderBy
             // 
             this.OrderBy.Name = "OrderBy";
-            this.OrderBy.Size = new System.Drawing.Size(56, 22);
+            this.OrderBy.Size = new System.Drawing.Size(54, 22);
             this.OrderBy.Text = "Order by:";
             // 
             // orderByComboBox
@@ -322,7 +366,7 @@ namespace Ecureuil
             "Original date",
             "Date uploaded"});
             this.orderByComboBox.Name = "orderByComboBox";
-            this.orderByComboBox.Size = new System.Drawing.Size(110, 25);
+            this.orderByComboBox.Size = new System.Drawing.Size(110, 21);
             this.orderByComboBox.SelectedIndexChanged += new System.EventHandler(this.orderByComboBox_SelectedIndexChanged);
             // 
             // toolStripSeparator1
@@ -333,7 +377,7 @@ namespace Ecureuil
             // groupBy
             // 
             this.groupBy.Name = "groupBy";
-            this.groupBy.Size = new System.Drawing.Size(59, 22);
+            this.groupBy.Size = new System.Drawing.Size(55, 22);
             this.groupBy.Text = "Group by:";
             // 
             // groupByComboBox
@@ -349,7 +393,7 @@ namespace Ecureuil
             "Architecture",
             "Portable tag"});
             this.groupByComboBox.Name = "groupByComboBox";
-            this.groupByComboBox.Size = new System.Drawing.Size(100, 25);
+            this.groupByComboBox.Size = new System.Drawing.Size(100, 21);
             this.groupByComboBox.SelectedIndexChanged += new System.EventHandler(this.groupByComboBox_SelectedIndexChanged);
             // 
             // toolStripSeparator2
@@ -375,83 +419,37 @@ namespace Ecureuil
             // largeIconsToolStripMenuItem
             // 
             this.largeIconsToolStripMenuItem.Name = "largeIconsToolStripMenuItem";
-            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.largeIconsToolStripMenuItem.Text = "Large icons";
             this.largeIconsToolStripMenuItem.Click += new System.EventHandler(this.largeIconsToolStripMenuItem_Click);
             // 
             // smallIconsToolStripMenuItem
             // 
             this.smallIconsToolStripMenuItem.Name = "smallIconsToolStripMenuItem";
-            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.smallIconsToolStripMenuItem.Text = "Small icons";
             this.smallIconsToolStripMenuItem.Click += new System.EventHandler(this.smallIconsToolStripMenuItem_Click);
             // 
             // detailsToolStripMenuItem
             // 
             this.detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.detailsToolStripMenuItem.Text = "Details";
             this.detailsToolStripMenuItem.Click += new System.EventHandler(this.detailsToolStripMenuItem_Click);
             // 
             // listToolStripMenuItem
             // 
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
-            this.listToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.listToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.listToolStripMenuItem.Text = "List";
             this.listToolStripMenuItem.Click += new System.EventHandler(this.listToolStripMenuItem_Click);
             // 
             // tileToolStripMenuItem
             // 
             this.tileToolStripMenuItem.Name = "tileToolStripMenuItem";
-            this.tileToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.tileToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.tileToolStripMenuItem.Text = "Tile";
             this.tileToolStripMenuItem.Click += new System.EventHandler(this.tileToolStripMenuItem_Click);
-            // 
-            // sourceLinksTab
-            // 
-            this.sourceLinksTab.Controls.Add(this.appSameCategoryList);
-            this.sourceLinksTab.Controls.Add(this.appSimilarText);
-            this.sourceLinksTab.Controls.Add(this.appSourceTabText);
-            this.sourceLinksTab.Location = new System.Drawing.Point(4, 22);
-            this.sourceLinksTab.Name = "sourceLinksTab";
-            this.sourceLinksTab.Size = new System.Drawing.Size(478, 133);
-            this.sourceLinksTab.TabIndex = 2;
-            this.sourceLinksTab.Text = "Creator links";
-            this.sourceLinksTab.UseVisualStyleBackColor = true;
-            // 
-            // appSameCategoryList
-            // 
-            this.appSameCategoryList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.appSameCategoryList.FullRowSelect = true;
-            this.appSameCategoryList.Location = new System.Drawing.Point(12, 45);
-            this.appSameCategoryList.Name = "appSameCategoryList";
-            this.appSameCategoryList.Size = new System.Drawing.Size(456, 101);
-            this.appSameCategoryList.TabIndex = 20;
-            this.appSameCategoryList.UseCompatibleStateImageBehavior = false;
-            this.appSameCategoryList.View = System.Windows.Forms.View.Details;
-            this.appSameCategoryList.DoubleClick += new System.EventHandler(this.appSameCategoryList_DoubleClick);
-            // 
-            // appSimilarText
-            // 
-            this.appSimilarText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.appSimilarText.Location = new System.Drawing.Point(12, 26);
-            this.appSimilarText.Name = "appSimilarText";
-            this.appSimilarText.Size = new System.Drawing.Size(454, 15);
-            this.appSimilarText.TabIndex = 19;
-            this.appSimilarText.Text = "Apps from the same category and source:";
-            // 
-            // appSourceTabText
-            // 
-            this.appSourceTabText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.appSourceTabText.Location = new System.Drawing.Point(12, 9);
-            this.appSourceTabText.Name = "appSourceTabText";
-            this.appSourceTabText.Size = new System.Drawing.Size(454, 15);
-            this.appSourceTabText.TabIndex = 1;
-            this.appSourceTabText.Text = "The app comes from $ source, from $ category.";
             // 
             // appScreenshots
             // 
@@ -503,7 +501,7 @@ namespace Ecureuil
             this.addSourceButton.Image = global::Ecureuil.Properties.Resources.add1;
             this.addSourceButton.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.addSourceButton.Name = "addSourceButton";
-            this.addSourceButton.Size = new System.Drawing.Size(87, 22);
+            this.addSourceButton.Size = new System.Drawing.Size(81, 22);
             this.addSourceButton.Text = "Add source";
             this.addSourceButton.Click += new System.EventHandler(this.addSourceButton_Click);
             // 
@@ -537,6 +535,7 @@ namespace Ecureuil
             this.Controls.Add(this.detailsBanner);
             this.Controls.Add(this.sourceBanner);
             this.Controls.Add(this.toolStrip1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "SourcesDetails";
             this.ShowInTaskbar = false;
             this.Text = "Details of a source";
@@ -549,11 +548,7 @@ namespace Ecureuil
             this.sourceAdditional.ResumeLayout(false);
             this.sourceAppsTab.ResumeLayout(false);
             this.sourceAppsTab.PerformLayout();
-            this.appsToolStrip.ResumeLayout(false);
-            this.appsToolStrip.PerformLayout();
             this.sourceLinksTab.ResumeLayout(false);
-            this.toolStrip1.ResumeLayout(false);
-            this.toolStrip1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

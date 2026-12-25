@@ -29,6 +29,7 @@ namespace Ecureuil
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(mainWindow));
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -105,7 +106,6 @@ namespace Ecureuil
             this.cmbOrderBy = new System.Windows.Forms.ToolStripComboBox();
             this.lblOrderBy = new System.Windows.Forms.ToolStripLabel();
             this.menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
@@ -131,6 +131,7 @@ namespace Ecureuil
             this.helpToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
             this.menuStrip1.Size = new System.Drawing.Size(716, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
@@ -141,27 +142,27 @@ namespace Ecureuil
             this.testToolStripMenuItem,
             this.exitToolStripMenuItem});
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
-            this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
+            this.fileToolStripMenuItem.Size = new System.Drawing.Size(35, 20);
             this.fileToolStripMenuItem.Text = "File";
             // 
             // testToolStripMenuItem
             // 
             this.testToolStripMenuItem.Name = "testToolStripMenuItem";
-            this.testToolStripMenuItem.Size = new System.Drawing.Size(96, 22);
+            this.testToolStripMenuItem.Size = new System.Drawing.Size(106, 22);
             this.testToolStripMenuItem.Text = "Test";
             this.testToolStripMenuItem.Click += new System.EventHandler(this.testToolStripMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(96, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(106, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
             // editToolStripMenuItem
             // 
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.editToolStripMenuItem.Text = "Edit";
             // 
             // viewToolStripMenuItem
@@ -173,33 +174,33 @@ namespace Ecureuil
             this.toolStripSeparator2,
             this.appViewToolStripMenuItem});
             this.viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            this.viewToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
+            this.viewToolStripMenuItem.Size = new System.Drawing.Size(41, 20);
             this.viewToolStripMenuItem.Text = "View";
             // 
             // sidebarToolStripMenuItem
             // 
             this.sidebarToolStripMenuItem.Name = "sidebarToolStripMenuItem";
-            this.sidebarToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.sidebarToolStripMenuItem.Size = new System.Drawing.Size(135, 22);
             this.sidebarToolStripMenuItem.Text = "Sidebar";
             this.sidebarToolStripMenuItem.Click += new System.EventHandler(this.sidebarToolStripMenuItem_Click);
             // 
             // navigationBarToolStripMenuItem
             // 
             this.navigationBarToolStripMenuItem.Name = "navigationBarToolStripMenuItem";
-            this.navigationBarToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.navigationBarToolStripMenuItem.Size = new System.Drawing.Size(135, 22);
             this.navigationBarToolStripMenuItem.Text = "Toolbar";
             this.navigationBarToolStripMenuItem.Click += new System.EventHandler(this.navigationBarToolStripMenuItem_Click);
             // 
             // statusBarToolStripMenuItem
             // 
             this.statusBarToolStripMenuItem.Name = "statusBarToolStripMenuItem";
-            this.statusBarToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.statusBarToolStripMenuItem.Size = new System.Drawing.Size(135, 22);
             this.statusBarToolStripMenuItem.Text = "Status bar";
             // 
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(123, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(132, 6);
             // 
             // appViewToolStripMenuItem
             // 
@@ -210,41 +211,41 @@ namespace Ecureuil
             this.listToolStripMenuItem,
             this.tileToolStripMenuItem});
             this.appViewToolStripMenuItem.Name = "appViewToolStripMenuItem";
-            this.appViewToolStripMenuItem.Size = new System.Drawing.Size(126, 22);
+            this.appViewToolStripMenuItem.Size = new System.Drawing.Size(135, 22);
             this.appViewToolStripMenuItem.Text = "App view";
             // 
             // largeIconsToolStripMenuItem
             // 
             this.largeIconsToolStripMenuItem.Name = "largeIconsToolStripMenuItem";
-            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.largeIconsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.largeIconsToolStripMenuItem.Text = "Large icons";
             this.largeIconsToolStripMenuItem.Click += new System.EventHandler(this.largeIconsToolStripMenuItem_Click);
             // 
             // smallIconsToolStripMenuItem
             // 
             this.smallIconsToolStripMenuItem.Name = "smallIconsToolStripMenuItem";
-            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.smallIconsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.smallIconsToolStripMenuItem.Text = "Small icons";
             this.smallIconsToolStripMenuItem.Click += new System.EventHandler(this.smallIconsToolStripMenuItem_Click);
             // 
             // detailsToolStripMenuItem
             // 
             this.detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.detailsToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.detailsToolStripMenuItem.Text = "Details";
             this.detailsToolStripMenuItem.Click += new System.EventHandler(this.detailsToolStripMenuItem_Click);
             // 
             // listToolStripMenuItem
             // 
             this.listToolStripMenuItem.Name = "listToolStripMenuItem";
-            this.listToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.listToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.listToolStripMenuItem.Text = "List";
             this.listToolStripMenuItem.Click += new System.EventHandler(this.listToolStripMenuItem_Click);
             // 
             // tileToolStripMenuItem
             // 
             this.tileToolStripMenuItem.Name = "tileToolStripMenuItem";
-            this.tileToolStripMenuItem.Size = new System.Drawing.Size(134, 22);
+            this.tileToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
             this.tileToolStripMenuItem.Text = "Tile";
             this.tileToolStripMenuItem.Click += new System.EventHandler(this.tileToolStripMenuItem_Click);
             // 
@@ -253,13 +254,13 @@ namespace Ecureuil
             this.toolsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.settingsToolStripMenuItem});
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
-            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(48, 20);
+            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.toolsToolStripMenuItem.Text = "Tools";
             // 
             // settingsToolStripMenuItem
             // 
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(116, 22);
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
             this.settingsToolStripMenuItem.Text = "Settings";
             this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
             // 
@@ -271,31 +272,31 @@ namespace Ecureuil
             this.initialSetupToolStripMenuItem,
             this.aboutEcureuilToolStripMenuItem});
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
+            this.helpToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
             this.helpToolStripMenuItem.Text = "Help";
             // 
             // helpToolStripMenuItem1
             // 
             this.helpToolStripMenuItem1.Name = "helpToolStripMenuItem1";
-            this.helpToolStripMenuItem1.Size = new System.Drawing.Size(152, 22);
+            this.helpToolStripMenuItem1.Size = new System.Drawing.Size(154, 22);
             this.helpToolStripMenuItem1.Text = "Help";
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(149, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(151, 6);
             // 
             // initialSetupToolStripMenuItem
             // 
             this.initialSetupToolStripMenuItem.Name = "initialSetupToolStripMenuItem";
-            this.initialSetupToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.initialSetupToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.initialSetupToolStripMenuItem.Text = "Initial setup";
             this.initialSetupToolStripMenuItem.Click += new System.EventHandler(this.initialSetupToolStripMenuItem_Click);
             // 
             // aboutEcureuilToolStripMenuItem
             // 
             this.aboutEcureuilToolStripMenuItem.Name = "aboutEcureuilToolStripMenuItem";
-            this.aboutEcureuilToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.aboutEcureuilToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
             this.aboutEcureuilToolStripMenuItem.Text = "About Ecureuil";
             this.aboutEcureuilToolStripMenuItem.Click += new System.EventHandler(this.aboutEcureuilToolStripMenuItem_Click);
             // 
@@ -469,8 +470,8 @@ namespace Ecureuil
             this.installedSources.Name = "installedSources";
             this.installedSources.Size = new System.Drawing.Size(177, 186);
             this.installedSources.TabIndex = 20;
-            this.installedSources.SelectedIndexChanged += new System.EventHandler(this.installedSources_SelectedIndexChanged);
             this.installedSources.DoubleClick += new System.EventHandler(this.installedSources_DoubleClick);
+            this.installedSources.SelectedIndexChanged += new System.EventHandler(this.installedSources_SelectedIndexChanged);
             // 
             // installedSourcesText
             // 
@@ -675,26 +676,26 @@ namespace Ecureuil
             this.addSourceContextText,
             this.discoverSourcesToolStripMenuItem});
             this.addContextMenu.Name = "addContextMenu";
-            this.addContextMenu.Size = new System.Drawing.Size(163, 51);
+            this.addContextMenu.Size = new System.Drawing.Size(167, 49);
             this.addContextMenu.Closed += new System.Windows.Forms.ToolStripDropDownClosedEventHandler(this.addContextMenu_Closed);
             this.addContextMenu.Closing += new System.Windows.Forms.ToolStripDropDownClosingEventHandler(this.addContextMenu_Closing);
             // 
             // addSourceContextText
             // 
             this.addSourceContextText.Name = "addSourceContextText";
-            this.addSourceContextText.Size = new System.Drawing.Size(100, 23);
+            this.addSourceContextText.Size = new System.Drawing.Size(100, 21);
             this.addSourceContextText.Text = "Add source URL";
+            this.addSourceContextText.KeyDown += new System.Windows.Forms.KeyEventHandler(this.addSourceContextText_KeyDown);
             this.addSourceContextText.Enter += new System.EventHandler(this.addSourceContextText_Enter);
             this.addSourceContextText.Leave += new System.EventHandler(this.addSourceContextText_Leave);
-            this.addSourceContextText.KeyDown += new System.Windows.Forms.KeyEventHandler(this.addSourceContextText_KeyDown);
             this.addSourceContextText.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.addSourceContextText_KeyPress);
-            this.addSourceContextText.Click += new System.EventHandler(this.addSourceContextText_Click);
             this.addSourceContextText.TextChanged += new System.EventHandler(this.addSourceContextText_TextChanged);
+            this.addSourceContextText.Click += new System.EventHandler(this.addSourceContextText_Click);
             // 
             // discoverSourcesToolStripMenuItem
             // 
             this.discoverSourcesToolStripMenuItem.Name = "discoverSourcesToolStripMenuItem";
-            this.discoverSourcesToolStripMenuItem.Size = new System.Drawing.Size(162, 22);
+            this.discoverSourcesToolStripMenuItem.Size = new System.Drawing.Size(166, 22);
             this.discoverSourcesToolStripMenuItem.Text = "Discover sources";
             this.discoverSourcesToolStripMenuItem.Click += new System.EventHandler(this.discoverSourcesToolStripMenuItem_Click);
             // 
@@ -728,27 +729,27 @@ namespace Ecureuil
             this.iconsOnlyMenuItem,
             this.textIconMenuItem});
             this.ToolbarMenu.Name = "ToolbarMenu";
-            this.ToolbarMenu.Size = new System.Drawing.Size(151, 70);
+            this.ToolbarMenu.Size = new System.Drawing.Size(156, 70);
             this.ToolbarMenu.Text = "Text only";
             // 
             // textOnlyMenuItem
             // 
             this.textOnlyMenuItem.Name = "textOnlyMenuItem";
-            this.textOnlyMenuItem.Size = new System.Drawing.Size(150, 22);
+            this.textOnlyMenuItem.Size = new System.Drawing.Size(155, 22);
             this.textOnlyMenuItem.Text = "Text only";
             this.textOnlyMenuItem.Click += new System.EventHandler(this.textOnlyMenuItem_Click);
             // 
             // iconsOnlyMenuItem
             // 
             this.iconsOnlyMenuItem.Name = "iconsOnlyMenuItem";
-            this.iconsOnlyMenuItem.Size = new System.Drawing.Size(150, 22);
+            this.iconsOnlyMenuItem.Size = new System.Drawing.Size(155, 22);
             this.iconsOnlyMenuItem.Text = "Icons only";
             this.iconsOnlyMenuItem.Click += new System.EventHandler(this.iconsOnlyMenuItem_Click);
             // 
             // textIconMenuItem
             // 
             this.textIconMenuItem.Name = "textIconMenuItem";
-            this.textIconMenuItem.Size = new System.Drawing.Size(150, 22);
+            this.textIconMenuItem.Size = new System.Drawing.Size(155, 22);
             this.textIconMenuItem.Text = "Text and icons";
             this.textIconMenuItem.Click += new System.EventHandler(this.textIconMenuItem_Click);
             // 
@@ -828,7 +829,7 @@ namespace Ecureuil
             this.lblGroupBy.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.lblGroupBy.Image = global::Ecureuil.Properties.Resources.GroupBy;
             this.lblGroupBy.Name = "lblGroupBy";
-            this.lblGroupBy.Size = new System.Drawing.Size(75, 22);
+            this.lblGroupBy.Size = new System.Drawing.Size(71, 22);
             this.lblGroupBy.Text = "Group by:";
             // 
             // toolStripSeparatorOrder
@@ -858,7 +859,7 @@ namespace Ecureuil
             this.lblOrderBy.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.lblOrderBy.Image = global::Ecureuil.Properties.Resources.orderBy;
             this.lblOrderBy.Name = "lblOrderBy";
-            this.lblOrderBy.Size = new System.Drawing.Size(72, 22);
+            this.lblOrderBy.Size = new System.Drawing.Size(70, 22);
             this.lblOrderBy.Text = "Order by:";
             // 
             // mainWindow
@@ -869,6 +870,7 @@ namespace Ecureuil
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.mainToolStrip);
             this.Controls.Add(this.menuStrip1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
             this.MinimumSize = new System.Drawing.Size(400, 320);
             this.Name = "mainWindow";
@@ -879,7 +881,6 @@ namespace Ecureuil
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);
             this.splitContainer1.Panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
             this.navigationTop.ResumeLayout(false);
             this.navigationTop.PerformLayout();

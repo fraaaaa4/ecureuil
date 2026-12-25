@@ -597,7 +597,13 @@ namespace Ecureuil
                     SourceModel existing = _loadedSources[j];
                     if (existing == null) continue;
 
-                    if (MatchesSource(existing, sm.id) || MatchesSource(existing, sm.name) || MatchesSource(existing, sm.url))
+                    bool sameUrl = !string.IsNullOrEmpty(sm.url) &&
+                        ((!string.IsNullOrEmpty(existing.url) && string.Compare(existing.url, sm.url, true) == 0) ||
+                         (!string.IsNullOrEmpty(existing.originalURL) && string.Compare(existing.originalURL, sm.url, true) == 0));
+                    bool bothHaveDifferentUrls = !string.IsNullOrEmpty(sm.url) && !string.IsNullOrEmpty(existing.url) && !sameUrl;
+                    bool bothHaveDifferentIds = !string.IsNullOrEmpty(sm.id) && !string.IsNullOrEmpty(existing.id) && string.Compare(existing.id, sm.id, true) != 0;
+
+                    if (!bothHaveDifferentUrls && !bothHaveDifferentIds && (sameUrl || MatchesSource(existing, sm.id) || MatchesSource(existing, sm.name)))
                     {
                         _loadedSources[j] = sm;
                         found = true;
@@ -1650,7 +1656,10 @@ namespace Ecureuil
             {
                 _navHistoryIndex--;
                 _isNavigatingHistory = true;
+                categoryNavigationView.HideSelection = false;
                 categoryNavigationView.SelectedNode = _navHistory[_navHistoryIndex];
+                if (categoryNavigationView.SelectedNode != null) categoryNavigationView.SelectedNode.EnsureVisible();
+                categoryNavigationView.Focus();
                 _isNavigatingHistory = false;
                 UpdateNavButtons();
             }
@@ -1662,7 +1671,10 @@ namespace Ecureuil
             {
                 _navHistoryIndex++;
                 _isNavigatingHistory = true;
+                categoryNavigationView.HideSelection = false;
                 categoryNavigationView.SelectedNode = _navHistory[_navHistoryIndex];
+                if (categoryNavigationView.SelectedNode != null) categoryNavigationView.SelectedNode.EnsureVisible();
+                categoryNavigationView.Focus();
                 _isNavigatingHistory = false;
                 UpdateNavButtons();
             }
@@ -2053,7 +2065,7 @@ namespace Ecureuil
 
         private void RefreshCurrentView() { RefreshCurrentView(false); }
 
-        private void RefreshCurrentView()
+        private void RefreshCurrentView(bool forceDownload)
         {
             if (IsUpdatesViewActive())
             {
@@ -2851,6 +2863,7 @@ namespace Ecureuil
                 if (!DependencyHelper.Select(this, app, _installerService, out selDeps)) continue;
 
                 URLdownload installerForm = new URLdownload(app, _installerService, _loadedApps, _cacheManager);
+                installerForm.SelectedDependencies = selDeps;
                 installerForm.Location = this.Location;
                 installerForm.ShowDialog(this);
             }
