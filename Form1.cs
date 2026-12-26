@@ -2884,7 +2884,13 @@ namespace Ecureuil
                 for (int j = 0; j < i; j++) {
                     SourceModel b = _loadedSources[j];
                     if (b == null) continue;
-                    if (MatchesSource(b, a.id) || MatchesSource(b, a.name) || MatchesSource(b, a.url)){
+                    bool sameUrl = !string.IsNullOrEmpty(a.url) &&
+                        ((!string.IsNullOrEmpty(b.url) && string.Compare(b.url, a.url, true) == 0) ||
+                         (!string.IsNullOrEmpty(b.originalURL) && string.Compare(b.originalURL, a.url, true) == 0));
+                    bool bothHaveDifferentUrls = !string.IsNullOrEmpty(a.url) && !string.IsNullOrEmpty(b.url) && !sameUrl;
+                    bool bothHaveDifferentIds = !string.IsNullOrEmpty(a.id) && !string.IsNullOrEmpty(b.id) && string.Compare(b.id, a.id, true) != 0;
+
+                    if (!bothHaveDifferentUrls && !bothHaveDifferentIds && (sameUrl || MatchesSource(b, a.id) || MatchesSource(b, a.name))){
                         _loadedSources.RemoveAt(i); break;
                     }
                 }
