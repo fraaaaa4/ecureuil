@@ -40,5 +40,8 @@ This folder contains everything that the app actually does.
 ### Compatibility
 Compatibility for each app must be specified by the uploader; you must specify all versions that are supported (e.g. if an app supports both 8.0 and 8.1, you must specify both of them. A method inside automatically verifies your NT version, and checks if it's compatible. Your architecture gets verified too.
 
+## What's the name about?
+So, I was searching for a name for this product at start, and I like to name my projects, especially codenames, after things from videogames or from music that I like. "Ecureuil" came from Ridge Racer Type 4, which is a game I really, really, really like, in terms of gameplay, atmosphere, looks, and music. https://ridgeracer.fandom.com/wiki/Âge_Écureuil, and coincidentally, in French this means "squirrel"; according to the wiki, the car was named like so due to its small build.
+
 ## AI usage
 Ecureuil is NOT developed only by AI. I used Antimatter only for bug fixes, OpenSSL helper and code cleanup. These pieces of code were always reviewed by me afterwards.
